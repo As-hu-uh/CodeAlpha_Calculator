@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlassCalc - Premium Glassmorphic Calculator</title>
+    <!-- Preloading Google Fonts for optimal performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background visual circles for light refraction glassmorphism effects -->
+    <div class="bg-circles">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="app-container">
+        <div class="calculator-card">
+            
+            <!-- Top Utility & Navigation Header Bar -->
+            <header class="utility-bar">
+                <button id="theme-toggle" class="icon-btn" title="Toggle Theme (T)" aria-label="Toggle Theme">
+                    <!-- Sun Icon (shown in dark mode to switch to light) -->
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.22" x2="5.64" y2="17.78"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <!-- Moon Icon (shown in light mode to switch to dark) -->
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <div class="brand">GlassCalc</div>
+                <button id="history-toggle" class="icon-btn" title="Calculation History (H)" aria-label="Toggle History">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </button>
+            </header>
+
+            <!-- Screen Wrapper -->
+            <section class="display-container" aria-label="Calculator Screen">
+                <!-- Expression / History line -->
+                <div id="expression" class="expression-display"></div>
+                <!-- Main Value and Action Panel -->
+                <div class="main-display-wrapper">
+                    <div id="display-value" class="value-display" aria-live="polite">0</div>
+                    <button id="copy-btn" class="copy-btn" title="Copy Result (Ctrl+C)" aria-label="Copy Result">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <span class="tooltip" id="copy-tooltip">Copied!</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Interactive Area (Keypad & History drawer) -->
+            <div class="calculator-body">
+                <!-- Slide-out History Panel -->
+                <aside id="history-drawer" class="history-drawer" aria-label="Calculation History Log">
+                    <div class="history-header">
+                        <h2>History</h2>
+                        <button id="clear-history-btn" class="clear-history-btn" title="Clear History Log">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="history-list" class="history-list">
+                        <!-- History items dynamically populated by JS -->
+                        <div class="empty-history">No calculations yet</div>
+                    </div>
+                </aside>
+
+                <!-- 4x6 Button Grid -->
+                <section class="keypad" aria-label="Calculator Keypad">
+                    <!-- Row 1 -->
+                    <button class="btn btn-clear btn-utility" data-key="Escape" data-action="clear">C</button>
+                    <button class="btn btn-utility" data-key="Backspace" data-action="backspace" aria-label="Backspace">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;">
+                            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+                            <line x1="18" y1="9" x2="12" y2="15"></line>
+                            <line x1="12" y1="9" x2="18" y2="15"></line>
+                        </svg>
+                    </button>
+                    <button class="btn btn-utility" data-key="n" data-action="negate" title="Toggle Negate (N)">+/-</button>
+                    <button class="btn btn-operator" data-key="/" data-action="operator" data-symbol="÷">÷</button>
+
+                    <!-- Row 2 -->
+                    <button class="btn btn-scientific" data-key="s" data-action="square" title="Square (S)">x²</button>
+                    <button class="btn btn-scientific" data-key="r" data-action="sqrt" title="Square Root (R)">√</button>
+                    <button class="btn btn-scientific" data-key="%" data-action="percent">%</button>
+                    <button class="btn btn-operator" data-key="*" data-action="operator" data-symbol="×">×</button>
+
+                    <!-- Row 3 -->
+                    <button class="btn btn-digit" data-key="7" data-action="digit">7</button>
+                    <button class="btn btn-digit" data-key="8" data-action="digit">8</button>
+                    <button class="btn btn-digit" data-key="9" data-action="digit">9</button>
+                    <button class="btn btn-operator" data-key="-" data-action="operator" data-symbol="-">−</button>
+
+                    <!-- Row 4 -->
+                    <button class="btn btn-digit" data-key="4" data-action="digit">4</button>
+                    <button class="btn btn-digit" data-key="5" data-action="digit">5</button>
+                    <button class="btn btn-digit" data-key="6" data-action="digit">6</button>
+                    <button class="btn btn-operator" data-key="+" data-action="operator" data-symbol="+">+</button>
+
+                    <!-- Row 5 & 6 merged vertical equal button layout -->
+                    <button class="btn btn-digit" data-key="1" data-action="digit">1</button>
+                    <button class="btn btn-digit" data-key="2" data-action="digit">2</button>
+                    <button class="btn btn-digit" data-key="3" data-action="digit">3</button>
+                    <button class="btn btn-equal" data-key="Enter" data-action="equals">=</button>
+
+                    <button class="btn btn-digit span-two" data-key="0" data-action="digit">0</button>
+                    <button class="btn btn-digit" data-key="." data-action="decimal">.</button>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Keymap Helper panel at the bottom of page for keyboard accessibility info -->
+    <footer class="shortcuts-helper">
+        <p>⌨️ Keyboard Friendly: <kbd>0-9</kbd>, <kbd>.</kbd>, <kbd>+</kbd>, <kbd>-</kbd>, <kbd>*</kbd>, <kbd>/</kbd>, <kbd>Enter</kbd> (=), <kbd>Backspace</kbd> (⌫), <kbd>Esc</kbd> (C), <kbd>S</kbd> (x²), <kbd>R</kbd> (√), <kbd>N</kbd> (+/-), <kbd>H</kbd> (History), <kbd>T</kbd> (Theme)</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
